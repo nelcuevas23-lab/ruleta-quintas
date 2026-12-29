@@ -29,6 +29,7 @@ main{max-width:1120px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
 h1{font-size:20px;margin:0;line-height:1.1}
 #wheel{display:block;width:100%;max-width:540px;margin:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;border-radius:50%}
+@media(max-width:600px){#wheel{width:calc(100% + 24px);margin-inline:-12px}}
 #wheel text{text-anchor:middle;font-weight:700;pointer-events:none}
 .mv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
 .mv button{padding:8px 4px;font-size:15px}
@@ -46,7 +47,7 @@ h1{font-size:20px;margin:0;line-height:1.1}
 .chips button{flex:none}
 #prog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;min-height:76px}
 .ch{color:var(--dark);min-height:76px;padding:6px 2px;display:grid;place-content:center;justify-items:center;gap:3px;border-radius:14px}
-.ch b{font-size:26px;line-height:1}.ch.l b{font-size:20px}.ch i{font-style:normal;font-size:15px}.ch small{font-size:13px;font-weight:500}
+.ch b{font-size:36px;line-height:1}.ch.n3 b{font-size:31px}.ch.n4 b{font-size:26px}.ch.n5 b{font-size:22px}.ch i{font-style:normal;font-size:16px}.ch small{font-size:17px;font-weight:700;line-height:1.1}.ch small.w{font-size:15px}
 .ch.on{box-shadow:0 0 0 3px var(--bg),0 0 0 7px #fff}
 #prog p{grid-column:1/-1;margin:0;align-self:center;color:var(--soft)}
 .ctl{margin-top:12px;flex-wrap:wrap}.ctl button{min-width:52px}#play{flex:1;background:var(--ink);color:var(--dark);font-weight:700}
@@ -63,7 +64,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--c0);cursor:
 .vol{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:10px}
 .credit{font-size:13px;color:var(--soft);margin:0}.credit a{color:inherit}
 #tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
-#tiles .ch{min-height:88px}
+#tiles .ch{min-height:100px}
 .opt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.opt button{font-size:15px;padding:8px 4px}
 </style>
 <div id="side">
@@ -153,30 +154,30 @@ const chord=i=>{const[o,q]=degs()[i],f=kf()+o;return{f,q,name:note(f)+SUF[q],not
 const col=i=>`var(--c${i===7?4:i})`;
 
 // ---- ruleta
-const W=$('wheel'),R=[[140,198],[88,140],[47,88]],NS='http://www.w3.org/2000/svg';
+const W=$('wheel'),R=[[141,198],[84,141],[42,84]],NS='http://www.w3.org/2000/svg';
 const pt=(r,a)=>{a=(a-90)*Math.PI/180;return[200+r*Math.cos(a),200+r*Math.sin(a)]};
 const wedge=(ring,d)=>{const[a,b]=R[ring],p=(r,x)=>pt(r,x).map(n=>n.toFixed(2)).join(' '),s=d*30-15,e=s+30;
  return`M${p(b,s)}A${b} ${b} 0 0 1 ${p(b,e)}L${p(a,e)}A${a} ${a} 0 0 0 ${p(a,s)}Z`};
 W.innerHTML=`<circle cx="200" cy="200" r="198" fill="var(--wheel)"/><g id="fix"></g>
-<g id="spk" stroke="var(--line)" stroke-width="1.5">${[...Array(12)].map((_,i)=>{const[a,b]=pt(47,i*30+15),[c,d]=pt(198,i*30+15);return`<path d="M${a} ${b}L${c} ${d}"/>`}).join('')}</g>
-<g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="200" cy="200" r="140"/><circle cx="200" cy="200" r="88"/></g>
+<g id="spk" stroke="var(--line)" stroke-width="1.5">${[...Array(12)].map((_,i)=>{const[a,b]=pt(42,i*30+15),[c,d]=pt(198,i*30+15);return`<path d="M${a} ${b}L${c} ${d}"/>`}).join('')}</g>
+<g fill="none" stroke="var(--line)" stroke-width="1.5"><circle cx="200" cy="200" r="141"/><circle cx="200" cy="200" r="84"/></g>
 <path id="mark" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/>
-<g id="txt"></g><circle cx="200" cy="200" r="47" fill="var(--bg)"/>
+<g id="txt"></g><circle cx="200" cy="200" r="42" fill="var(--bg)"/>
 <text id="ck" x="200" y="207" fill="#fff"></text><text id="cm" x="200" y="226" font-size="14" fill="var(--soft)" style="font-weight:500"></text>`;
 const cells=[];for(let r=0;r<3;r++)for(let c=0;c<12;c++){const g=document.createElementNS(NS,'g');g.innerHTML='<text></text><text></text>';$('txt').append(g);cells.push({r,c,a:g.children[0],b:g.children[1]})}
 let rot=-S.col*30,raf=0,now=null;
 const place=()=>{$('spk').setAttribute('transform',`rotate(${mod(rot,30)} 200 200)`);
- for(const x of cells){const[X,Y]=pt((R[x.r][0]+R[x.r][1])/2,x.c*30+rot),o=x.lit?[2,1,0][x.r]:5;
-  x.a.setAttribute('x',X);x.a.setAttribute('y',Y+o);x.b.setAttribute('x',X);x.b.setAttribute('y',Y+[21,18,13][x.r])}};
+ for(const x of cells){const[X,Y]=pt((R[x.r][0]+R[x.r][1])/2,x.c*30+rot),o=x.lit?[5,2,1][x.r]:[10,7,5][x.r];
+  x.a.setAttribute('x',X);x.a.setAttribute('y',Y+o);x.b.setAttribute('x',X);x.b.setAttribute('y',Y+[24,19,13][x.r])}};
 const paint=()=>{const k=kf(),D=degs();
  $('fix').innerHTML=D.slice(0,7).map((_,i)=>{const h=chord(i);return`<path d="${wedge(h.ring,h.d)}" fill="${col(i)}"/>`}).join('');
  for(const x of cells){let d=mod(x.c-S.col+5,12)-5,f=k+d;if(Math.abs(d)>1){f=mod(f+5,12)-5}
   const i=D.findIndex((_,j)=>{const h=chord(j);return j<7&&h.ring===x.r&&h.d===d});x.lit=i>=0;
   x.a.textContent=note(f+[0,3,5][x.r])+['','m','°'][x.r];x.b.textContent=x.lit?lab(i):'';
-  const z=(x.lit?[29,20,13]:[22,16,12])[x.r]*(S.sol&&x.r?.84:1);
-  x.a.setAttribute('font-size',z);x.b.setAttribute('font-size',[17,15,12][x.r]);
+  const z=(x.lit?[38,25,15.5]:[31,22,14.5])[x.r]*(S.sol?[.84,.76,.74][x.r]:1)*(x.r===1&&x.a.textContent.length>(S.sol?4:2)?.88:1);
+  x.a.setAttribute('font-size',z);x.b.setAttribute('font-size',[18,16,12][x.r]);
   for(const t of[x.a,x.b])t.setAttribute('fill',x.lit?'var(--dark)':'var(--soft)')}
- const t=chord(0).name;$('ck').textContent=t;$('ck').setAttribute('font-size',t.length>3?24:34);$('cm').textContent=S.minor?'menor':'mayor';
+ const t=chord(0).name;$('ck').textContent=t;$('ck').setAttribute('font-size',t.length>4?21:t.length>3?24:t.length>2?29:36);$('cm').textContent=S.minor?'menor':'mayor';
  W.setAttribute('aria-valuenow',S.col);W.setAttribute('aria-valuetext',t+(S.minor?' menor':' mayor'));
  $('enh').hidden=S.col!==6;$('enhb').textContent='Escribirlo con '+(S.flat?'sostenidos (♯)':'bemoles (♭)');
  mark();place();side()};
@@ -193,7 +194,7 @@ W.onpointermove=e=>{if(!g||e.pointerId!==g.id)return;g.mv=Math.max(g.mv,Math.hyp
  g.a=a;g.t=e.timeStamp;if(g.mv<8)return;g.v=.6*g.v+.4*d/dt;setRot(rot+d)};
 const end=e=>{if(!g||e.pointerId!==g.id)return;const q=g;g=null;
  if(q.mv<8&&e.type==='pointerup'){const b=W.getBoundingClientRect(),r=Math.hypot(e.clientX-b.left-b.width/2,e.clientY-b.top-b.height/2)*400/b.width;target=Math.round(rot/30)*30;
-  if(r>47&&r<198){const c=mod(Math.round((ang(e)+90-rot)/30),12),ring=r>140?0:r>88?1:2;if(ring<2&&S.minor!==(ring===1))setMode(ring===1);toCol(c)}else go(target);return}
+  if(r>42&&r<198){const c=mod(Math.round((ang(e)+90-rot)/30),12),ring=r>141?0:r>84?1:2;if(ring<2&&S.minor!==(ring===1))setMode(ring===1);toCol(c)}else go(target);return}
  const v=e.timeStamp-q.t>90?0:q.v;go(Math.round((rot+Math.max(-540,Math.min(540,v*260)))/30)*30)};
 W.onpointerup=W.onpointercancel=end;
 W.onkeydown=e=>{const n={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(n){e.preventDefault();turn(n)}};
@@ -204,12 +205,12 @@ $('enhb').onclick=()=>{S.flat=!S.flat;keep();paint()};
 let step=-1,auto=false,met=false,dr=false,draft=null;
 const list=()=>[...PRE[mk()],...S.mine.filter(m=>m.k===mk()).map(m=>m.p)];
 const cur=()=>{const l=list();if(!l[S.sel[mk()]])S.sel[mk()]=0;return l[S.sel[mk()]]};
-const card=(i,x)=>{const h=chord(i);return`<button class="ch${h.name.length>4?' l':''}" style="background:${col(i)}" ${x}><i>${lab(i)}</i><b>${h.name}</b>`};
+const card=(i,x)=>{const h=chord(i);return`<button class="ch${h.name.length>2?' n'+Math.min(5,h.name.length):''}" style="background:${col(i)}" ${x}><i>${lab(i)}</i><b>${h.name}</b>`};
 const side=()=>{const L=list(),s=S.sel[mk()];cur();
  $('chips').innerHTML=L.map((p,i)=>`<button data-i="${i}" aria-pressed="${!draft&&i===S.sel[mk()]}">${p.map(lab).join(' – ')}</button>`).join('')+`<button data-new aria-pressed="${!!draft}">+ Crear la mía</button>`;
  const p=draft||cur();$('prog').innerHTML=p.length?p.map((i,n)=>card(i,`data-n="${n}"`)+'</button>').join(''):'<p>Toca los acordes de abajo en el orden que quieras.</p>';
  $('th').textContent='Los acordes de '+chord(0).name+(S.minor?'':' mayor');
- $('tiles').innerHTML=degs().map((_,i)=>card(i,`data-d="${i}"`)+`<small>${chord(i).notes}</small></button>`).join('');
+ $('tiles').innerHTML=degs().map((_,i)=>card(i,`data-d="${i}"`)+`<small${chord(i).notes.length>8?' class="w"':''}>${chord(i).notes}</small></button>`).join('');
  $('ctl').hidden=!!draft;$('edit').hidden=!draft;$('ctl').style.display=draft?'none':'';$('edit').style.display=draft?'':'none';
  $('del').hidden=!!draft||S.sel[mk()]<PRE[mk()].length;$('save').disabled=!draft?.length;
  ui();
