@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
-<title>Ruleta de quintas</title>
-<meta name="claude:search" content="Círculo de quintas interactivo en español. Se gira la ruleta con el dedo y muestra los siete acordes del tono, mayores, menores y disminuido, con un color por grado. Toca progresiones que se transportan solas con piano de cola y metrónomo, con tempo ajustable, y muestra las notas de cada acorde. Tiene loops de batería acústica en varios estilos y un afinador para bajo de 4 y 5 cuerdas. Fondo verde azul oscuro con colores vivos. Circle of fifths wheel, chord finder, transposer.">
+<title>Galgal</title>
+<meta name="claude:search" content="Galgal es un círculo de quintas interactivo en español. Se gira la ruleta con el dedo y muestra los siete acordes del tono, mayores, menores y disminuido, con un color por grado. Toca progresiones que se transportan solas con piano de cola y metrónomo, con tempo ajustable, y muestra las notas de cada acorde. Tiene loops de batería acústica en varios estilos y un afinador para bajo de 4 y 5 cuerdas. Fondo verde azul oscuro con colores vivos. Circle of fifths wheel, chord finder, transposer.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10262b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Ruleta">
+<meta name="theme-color" content="#10262b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Galgal">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <style>
 @font-face{font-family:Rubik;font-weight:400;font-display:swap;src:url(fuente/rubik-latin-400-normal.woff2)}
@@ -35,7 +35,7 @@ h1{font-size:20px;margin:0;line-height:1.1}
 .mode{gap:4px}.mode button{padding:8px 13px}
 </style>
 <section>
-<header><h1>Ruleta de quintas</h1><div class="row mode"><button id="maj">Mayor</button><button id="min">Menor</button></div></header>
+<header><h1 style="font-size:26px">Galgal<small style="display:block;font-size:14px;font-weight:400;color:var(--soft);margin-top:3px">Ruleta de quintas</small></h1><div class="row mode"><button id="maj">Mayor</button><button id="min">Menor</button></div></header>
 <svg id="wheel" viewBox="0 0 400 400" tabindex="0" role="slider" aria-label="Tono" aria-valuemin="0" aria-valuemax="11"></svg>
 <div class="mv"><button id="dn">− ½ tono</button><button id="lf">↺ 4ta</button><button id="rt">5ta ↻</button><button id="up">+ ½ tono</button></div>
 <div id="enh" style="text-align:center;margin-top:8px" hidden><button id="enhb"></button></div>

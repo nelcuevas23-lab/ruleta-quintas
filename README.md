@@ -1,4 +1,6 @@
-# Ruleta de quintas
+# Galgal · Ruleta de quintas
+
+*Galgal* es "rueda" en hebreo (Ezequiel 10:13).
 
 App web (PWA) con el círculo de quintas, progresiones con piano, batería, metrónomo y afinador para bajo de 4 y 5 cuerdas. Funciona sin internet después de abrirla una vez.
 
